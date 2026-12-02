@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Generated caches
+.cache/
+
+# Editor and IDE settings
+.vscode/
+.idea/
+.DS_Store
+
+# Prisma generated/installation artifacts
+backend/.agents/
+backend/.claude/
+backend/.cursor/
+backend/.devin/
