@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String
+  email     String     @unique
+  password  String
+  role      String     @default("customer")
+  shipments Shipment[]
+  createdAt DateTime   @default(now())
+}
+
+model Shipment {
+  id              Int           @id @default(autoincrement())
+  trackingCode    String        @unique
+  userId          Int
+  user            User          @relation(fields: [userId], references: [id])
+  senderName      String
+  senderPhone     String
+  pickupAddress   String
+  receiverName    String
+  receiverPhone   String
+  deliveryAddress String
+  description     String
+  weightKg        Float
+  price           Float
+  status          String        @default("Pending")
+  logs            TrackingLog[]
+  createdAt       DateTime      @default(now())
+}
+
+model TrackingLog {
+  id         Int      @id @default(autoincrement())
+  shipmentId Int
+  shipment   Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  status     String
+  location   String
+  note       String?
+  createdAt  DateTime @default(now())
+}
