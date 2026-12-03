@@ -17,9 +17,17 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-4 py-4 sm:px-6">
         <Link
           to="/"
-          className="font-heading text-[20px] font-bold tracking-[-0.02em] text-text no-underline"
+          className="flex items-center gap-2 no-underline"
+          aria-label="Hermes Dispatch home"
         >
-          HERMES DISPATCH
+          <img
+            src="/hermes-logo.jpg"
+            alt="Hermes Dispatch"
+            className="h-8 w-8 object-contain sm:h-9 sm:w-9"
+          />
+          <span className="font-heading text-[17px] font-bold tracking-[-0.02em] text-text">
+            HERMES DISPATCH
+          </span>
         </Link>
 
         <nav className="flex items-center gap-6">
