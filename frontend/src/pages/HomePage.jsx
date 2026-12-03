@@ -81,113 +81,99 @@ export default function HomePage() {
   return (
     <main>
       {/* FedEx-style Top Command Band: Headline + Tabbed Track / Rate Utility */}
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-[1120px] px-4 py-10 sm:px-6 lg:py-14">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-            {/* Left: Headline + Tabbed Tool */}
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-muted">
-                Hermes Dispatch &bull; Regional Courier Network
-              </p>
-              <h1 className="mt-2 font-heading text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-text sm:text-[52px]">
-                Ship, track, and manage every parcel.
-              </h1>
+      <section
+        className="relative isolate border-b border-border bg-cover bg-center"
+        style={{ backgroundImage: "url('/hero-courier.jpg')" }}
+      >
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.78)_0%,rgba(0,0,0,.58)_48%,rgba(0,0,0,.18)_100%)]" />
+        <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:py-16">
+          <div className="max-w-[680px]">
+            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-white/75">
+              Hermes Dispatch &bull; Regional Courier Network
+            </p>
+            <h1 className="mt-2 font-heading text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-[52px]">
+              Ship, track, and manage every parcel.
+            </h1>
 
-              {/* Utility Tabs (Track / Rate Calculator) */}
-              <div className="mt-6 rounded-[2px] border border-border bg-bg p-4 sm:p-5">
-                <div className="flex border-b border-border">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("track")}
-                    className={`flex items-center gap-2 pb-3 pr-6 font-mono text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-150 ${
-                      activeTab === "track"
-                        ? "border-b-2 border-accent text-text"
-                        : "text-muted hover:text-text"
-                    }`}
-                  >
-                    <Search size={14} />
-                    Track a Parcel
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("rate")}
-                    className={`flex items-center gap-2 px-6 pb-3 font-mono text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-150 ${
-                      activeTab === "rate"
-                        ? "border-b-2 border-accent text-text"
-                        : "text-muted hover:text-text"
-                    }`}
-                  >
-                    <Calculator size={14} />
-                    Rate &amp; Transit
-                  </button>
-                </div>
+            {/* Utility Tabs (Track / Rate Calculator) */}
+            <div className="mt-6 rounded-[2px] border border-white/35 bg-bg/95 p-4 shadow-sm backdrop-blur-sm sm:p-5">
+              <div className="flex border-b border-border">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("track")}
+                  className={`flex items-center gap-2 pb-3 pr-6 font-mono text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-150 ${
+                    activeTab === "track"
+                      ? "border-b-2 border-accent text-text"
+                      : "text-muted hover:text-text"
+                  }`}
+                >
+                  <Search size={14} />
+                  Track a Parcel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("rate")}
+                  className={`flex items-center gap-2 px-6 pb-3 font-mono text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-150 ${
+                    activeTab === "rate"
+                      ? "border-b-2 border-accent text-text"
+                      : "text-muted hover:text-text"
+                  }`}
+                >
+                  <Calculator size={14} />
+                  Rate &amp; Transit
+                </button>
+              </div>
 
-                {activeTab === "track" ? (
-                  <form
-                    onSubmit={handleTrackSubmit}
-                    className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch"
+              {activeTab === "track" ? (
+                <form
+                  onSubmit={handleTrackSubmit}
+                  className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch"
+                >
+                  <input
+                    type="text"
+                    value={trackingInput}
+                    onChange={(e) => setTrackingInput(e.target.value)}
+                    placeholder="Tracking ID (e.g. HRM-A1B2C3)"
+                    aria-label="Tracking code"
+                    className="flex-1 rounded-[2px] border border-border bg-surface px-4 py-3 font-mono text-[14px] text-text placeholder:text-muted"
+                  />
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="rounded-[2px] bg-accent px-7 py-3 text-[14px] font-medium text-on-accent transition-opacity duration-150 hover:opacity-90 disabled:opacity-50"
                   >
-                    <input
-                      type="text"
-                      value={trackingInput}
-                      onChange={(e) => setTrackingInput(e.target.value)}
-                      placeholder="Tracking ID (e.g. HRM-A1B2C3)"
-                      aria-label="Tracking code"
-                      className="flex-1 rounded-[2px] border border-border bg-surface px-4 py-3 font-mono text-[14px] text-text placeholder:text-muted"
-                    />
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="rounded-[2px] bg-accent px-7 py-3 text-[14px] font-medium text-on-accent transition-opacity duration-150 hover:opacity-90 disabled:opacity-50"
+                    {loading ? "Tracking..." : "Track"}
+                  </button>
+                </form>
+              ) : (
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-end">
+                  <div className="sm:col-span-6">
+                    <label
+                      htmlFor="calc-weight"
+                      className="block font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-muted"
                     >
-                      {loading ? "Tracking..." : "Track"}
-                    </button>
-                  </form>
-                ) : (
-                  <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-end">
-                    <div className="sm:col-span-6">
-                      <label
-                        htmlFor="calc-weight"
-                        className="block font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-muted"
-                      >
-                        Parcel Weight (kg)
-                      </label>
-                      <input
-                        id="calc-weight"
-                        type="number"
-                        min="0.1"
-                        step="0.1"
-                        value={calcWeight}
-                        onChange={(e) => setCalcWeight(e.target.value)}
-                        className="mt-1.5 w-full rounded-[2px] border border-border bg-surface px-3 py-2.5 font-mono text-[15px] text-text"
-                      />
-                    </div>
-                    <div className="rounded-[2px] bg-accent px-4 py-2.5 text-on-accent sm:col-span-6">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.06em] opacity-80">
-                        Estimated Rate (₦1,500 + ₦500/kg)
-                      </p>
-                      <p className="font-mono text-[22px] font-medium">
-                        {formatCurrency(estimatedPrice)}
-                      </p>
-                    </div>
+                      Parcel Weight (kg)
+                    </label>
+                    <input
+                      id="calc-weight"
+                      type="number"
+                      min="0.1"
+                      step="0.1"
+                      value={calcWeight}
+                      onChange={(e) => setCalcWeight(e.target.value)}
+                      className="mt-1.5 w-full rounded-[2px] border border-border bg-surface px-3 py-2.5 font-mono text-[15px] text-text"
+                    />
                   </div>
-                )}
-              </div>
-            </div>
-
-            {/* Right: Courier Vehicle Image Placeholder */}
-            <div className="lg:col-span-5">
-              <div className="flex aspect-[3/2] w-full flex-col items-center justify-center rounded-[2px] border border-border bg-bg p-6 text-center">
-                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-muted">
-                  IMAGE 1200x800
-                </p>
-                <p className="mt-2 text-[14px] text-muted">
-                  Courier vehicle in motion, natural daylight
-                </p>
-              </div>
-              <p className="mt-2 font-mono text-[12px] text-muted">
-                Fig 01. Hermes Dispatch fleet — inter-city courier corridor.
-              </p>
+                  <div className="rounded-[2px] bg-accent px-4 py-2.5 text-on-accent sm:col-span-6">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.06em] opacity-80">
+                      Estimated Rate (₦1,500 + ₦500/kg)
+                    </p>
+                    <p className="font-mono text-[22px] font-medium">
+                      {formatCurrency(estimatedPrice)}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
