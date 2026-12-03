@@ -7,6 +7,13 @@ import {
   Clock,
   Package,
   ArrowRight,
+  Truck,
+  ShieldCheck,
+  Headphones,
+  Globe2,
+  PackageCheck,
+  Building2,
+  Clock3,
 } from "lucide-react";
 import api from "../api/client";
 import StatusBadge from "../components/StatusBadge";
@@ -425,6 +432,116 @@ export default function HomePage() {
               className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-text underline underline-offset-4"
             >
               Calculate rate <ArrowRight size={14} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* How Hermes Works */}
+      <section className="border-y border-border bg-bg py-16 sm:py-20">
+        <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+          <div data-scroll-reveal className="service-card-left max-w-[620px]">
+            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-muted">
+              How It Works
+            </p>
+            <h2 className="mt-2 font-heading text-[32px] font-bold leading-tight text-text sm:text-[40px]">
+              From booking to doorstep, every step stays visible.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
+            {[
+              { number: "01", icon: Package, title: "Create a booking", text: "Enter the sender, receiver, pickup, delivery, and parcel details in one simple form.", animation: "service-card-left" },
+              { number: "02", icon: Truck, title: "We move the parcel", text: "Your shipment enters the Hermes network and receives verified checkpoint updates.", animation: "service-card-center" },
+              { number: "03", icon: PackageCheck, title: "Track every milestone", text: "Follow the delivery journey with timestamped statuses, locations, and notes.", animation: "service-card-right" },
+            ].map((step) => {
+              const Icon = step.icon;
+              return (
+                <article key={step.number} data-scroll-reveal className={`${step.animation} bg-surface p-6 sm:p-8`}>
+                  <div className="flex items-center justify-between">
+                    <Icon size={24} strokeWidth={1.5} className="text-text" />
+                    <span className="font-mono text-[12px] text-muted">{step.number}</span>
+                  </div>
+                  <h3 className="mt-12 font-heading text-[22px] font-semibold text-text">{step.title}</h3>
+                  <p className="mt-2 text-[14px] leading-6 text-muted">{step.text}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Network Statistics */}
+      <section className="bg-accent py-14 text-on-accent sm:py-16">
+        <div className="mx-auto grid max-w-[1120px] grid-cols-2 gap-px px-4 sm:px-6 lg:grid-cols-4">
+          {[
+            ["24 / 7", "Shipment visibility"],
+            ["Nationwide", "Delivery network"],
+            ["₦1,500", "Starting base rate"],
+            ["One code", "End-to-end tracking"],
+          ].map(([value, label]) => (
+            <div key={label} data-scroll-reveal className="service-card-center border border-white/15 px-4 py-8 text-center">
+              <p className="font-heading text-[24px] font-bold sm:text-[32px]">{value}</p>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] opacity-70">{label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Why Choose Hermes */}
+      <section className="bg-surface py-16 sm:py-20">
+        <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div data-scroll-reveal className="service-card-left lg:col-span-5">
+              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-muted">Why Hermes</p>
+              <h2 className="mt-2 font-heading text-[32px] font-bold leading-tight text-text sm:text-[40px]">Reliable delivery without the guesswork.</h2>
+              <p className="mt-4 max-w-[480px] text-[15px] leading-7 text-muted">
+                From personal parcels to business deliveries, Hermes keeps customers informed with clear pricing, accessible tracking, and consistent status updates.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+              {[
+                { icon: ShieldCheck, title: "Secure handling", text: "Shipment details are protected behind authenticated customer and administrator access.", animation: "service-card-right" },
+                { icon: Globe2, title: "Regional coverage", text: "Plan domestic routes across cities and regional courier corridors.", animation: "service-card-right" },
+                { icon: Clock3, title: "Status checkpoints", text: "Follow pickup, transit, delivery, and exception updates from one place.", animation: "service-card-left" },
+                { icon: Headphones, title: "Clear support", text: "Track important shipment information without needing to contact an agent.", animation: "service-card-right" },
+              ].map((benefit) => {
+                const Icon = benefit.icon;
+                return (
+                  <article key={benefit.title} data-scroll-reveal className={`${benefit.animation} border border-border p-5`}>
+                    <Icon size={22} strokeWidth={1.5} className="text-text" />
+                    <h3 className="mt-5 font-heading text-[18px] font-semibold text-text">{benefit.title}</h3>
+                    <p className="mt-2 text-[14px] leading-6 text-muted">{benefit.text}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final Call to Action */}
+      <section className="border-t border-border bg-bg py-16 sm:py-20">
+        <div data-scroll-reveal className="service-card-center mx-auto max-w-[1120px] px-4 text-center sm:px-6">
+          <Building2 size={28} strokeWidth={1.5} className="mx-auto text-text" />
+          <h2 className="mt-5 font-heading text-[32px] font-bold leading-tight text-text sm:text-[44px]">Ready to send your next parcel?</h2>
+          <p className="mx-auto mt-3 max-w-[560px] text-[15px] text-muted">
+            Book a shipment, create a tracking code, and stay informed until the parcel reaches its destination.
+          </p>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link to="/login" className="rounded-[2px] bg-accent px-6 py-3 text-[14px] font-medium text-on-accent no-underline">
+              Get Started
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("track");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="rounded-[2px] border border-border px-6 py-3 text-[14px] font-medium text-text"
+            >
+              Track a Parcel
             </button>
           </div>
         </div>
